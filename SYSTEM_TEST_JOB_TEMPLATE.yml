@@ -1,0 +1,35 @@
+# Manuelle Systemtests mit Matrix-Selektion (Windows/Pwsh)
+# Auswahl per CI-Variablen:
+# - SELECT_MACHINES: "amd,intel" (leer = alle)
+# - TEST_FILTER: "Smoke Login Export" (Leerzeichen-separiert)
+
+systemtest:matrix:
+  stage: systemtest
+  needs: [package]
+  tags: [windows, pwsh]
+  when: manual
+  allow_failure: false
+  parallel:
+    matrix:
+      - MACHINE: ["amd", "intel", "nvidia"]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - pwsh -NoLogo -Command "$ErrorActionPreference='Stop'; Set-StrictMode -Version Latest"
+    - |
+      pwsh -c @'
+      param(
+        [string]$Machine = $env:MACHINE,
+        [string]$SelectMachines = $env:SELECT_MACHINES,
+        [string]$TestFilter = $env:TEST_FILTER
+      )
+      if([string]::IsNullOrWhiteSpace($SelectMachines) -or $SelectMachines.Split(',') -contains $Machine){
+        Write-Host 'Running system tests on' $Machine 'with filter:' $TestFilter
+        # TODO: your remote dispatch here (tags/labels mapped externally)
+        exit 0
+      } else {
+        Write-Host 'Skipping system tests on' $Machine 'due to SELECT_MACHINES filter'
+        exit 0
+      }
+      '@

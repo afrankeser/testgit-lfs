@@ -1,0 +1,50 @@
+# GitLab CI Job Template (Windows + PowerShell)
+# Annahmen:
+# - Runner mit Tags: [windows, pwsh]
+# - Artefakte liegen physisch im CI_PROJECT_DIR
+
+stages: [build, test, systemtest, package]
+
+.variables_template: &vars
+  GIT_STRATEGY: fetch
+
+.windows_pwsh_template: &windows_pwsh
+  tags: [windows, pwsh]
+  before_script:
+    - pwsh -NoLogo -Command "$PSVersionTable; $ErrorActionPreference='Stop'; Set-StrictMode -Version Latest"
+
+build:windows:
+  stage: build
+  <<: *windows_pwsh
+  script:
+    - pwsh -File ./.ci/build.ps1 -Configuration Release -OutputDir "$env:CI_PROJECT_DIR\_out"
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - _out/
+
+test:unit:
+  stage: test
+  needs: [build:windows]
+  <<: *windows_pwsh
+  script:
+    - pwsh -File ./.ci/run-tests.ps1 -InputDir "$env:CI_PROJECT_DIR\_out" -Results "$env:CI_PROJECT_DIR\_tests"
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - _tests/*.xml
+    paths:
+      - _tests/
+
+package:
+  stage: package
+  needs: [build:windows]
+  <<: *windows_pwsh
+  script:
+    - pwsh -File ./.ci/package.ps1 -InputDir "$env:CI_PROJECT_DIR\_out" -Dest "$env:CI_PROJECT_DIR\_pkg"
+  artifacts:
+    when: on_success
+    paths:
+      - _pkg/
