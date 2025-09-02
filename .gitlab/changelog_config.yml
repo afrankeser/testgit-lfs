@@ -13,7 +13,7 @@ template: |  # (optional) provide a custom rendering template
   {% each categories %}
   ### {{ title }} ({{ count }} changes)
   {% each entries %}
-  - [{{ title }}] ({{ commit.reference }})
+  - [{{ title }}]({{ commit.reference }})
   {% end %}
   {% end %}
   {% else %}
