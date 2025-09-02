@@ -13,7 +13,7 @@ template: |  # (optional) provide a custom rendering template
   {% each categories %}
   ### {{ title }} ({{ count }} changes)
   {% each entries %}
-  - {{ title }} — {% if commit.web_url %}[{{ commit.reference }}]({{ commit.web_url }}){% else %}{{ commit.reference }}{% end %}{% if merge_request %} ([merge request]({{ merge_request.web_url }})){% end %}
+  - [{{ title }}] ({{ commit.reference }})
   {% end %}
   {% end %}
   {% else %}
