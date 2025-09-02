@@ -12,19 +12,8 @@ type(scope): short imperative subject <= 72 chars subject line.
 ## 2) <category> (exact values)
 `added`, `fixed`, `changed`, `deprecated`, `removed`, `security`, `performance`, `other`
 
-## 3) Mapping from conventional Commit **type → Changelog**
-
-| type             | `Changelog:` category                   |
-|------------------|-----------------------------------------|
-| `feat`           | `added`/`changed`/`removed`|`deprecated`|
-| `fix`            | `fixed`                                 |
-| `refactor`       | `changed` *(if visible)* / `other`      |
-| `perf`           | `performance`                           |
-| `sec`            | `security`                              |
-| `ci`             | `other`                                 |
-| `test`           | `other`                                 |
-| `clean`          | `other`                                 |
-| `docs`           | `other`                                 |
+## 3) type (for mapping see COMMIT_MESSAGE_EXTRAS.md)
+`feat`, `fix`, `refactor`, `perf`, `build`, `ci`, `docs`, `test`, `chore`, `sec`
 
 ## 4) Example
 ```
