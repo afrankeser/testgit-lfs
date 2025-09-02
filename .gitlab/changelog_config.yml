@@ -1,0 +1,21 @@
+date_format: '%Y-%m-%d'
+categories:
+  added: Features
+  fixed: Bug fixes
+  changed: Changes
+  deprecated: Deprecations
+  removed: Removals
+  security: Security
+  performance: Performance improvements
+  other: Other
+template: |  # (optional) provide a custom rendering template
+  {% if categories %}
+  {% each categories %}
+  ### {{ title }} ({{ count }} changes)
+  {% each entries %}
+  - [{{ title }}]({{ commit.web_url }})
+  {% end %}
+  {% end %}
+  {% else %}
+  No changes.
+  {% end %}
