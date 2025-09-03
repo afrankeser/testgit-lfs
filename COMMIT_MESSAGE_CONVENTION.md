@@ -2,14 +2,13 @@
 **Goal:** Enable GitLab to generate a changelog from commits.
 
 ## 1) Format 
-```
-type(scope): short imperative subject <= 72 chars subject line.
-```
-- Body (optional): focused (motivation, context, links)
+`type (scope): <subject>` short imperative subject <= 72 chars. **Required**
 
-- **Required trailer:** `Changelog: <category>`
+Body focused on the why (motivation, context, links) **Optional**
 
-## 2) <category> (exact values)
+`Changelog: <category>` **Required**
+
+## 2) category (exact values)
 `added`, `fixed`, `changed`, `deprecated`, `removed`, `security`, `performance`, `other`
 
 ## 3) type (for mapping see COMMIT_MESSAGE_EXTRAS.md)
